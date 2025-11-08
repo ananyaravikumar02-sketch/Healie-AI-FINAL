@@ -1,161 +1,181 @@
-# Healie AI Design Guidelines
+# Healie AI Design Guidelines (Pastel & Floral Theme)
 
-## Design Approach: Material Design 3 (Medical + Emotional Hybrid)
+## Design Approach: Material Design 3 with Nature-Inspired Softness
 
-**Rationale**: Material Design 3 provides robust accessibility foundations, adaptive color systems for emotional states, and proven mobile patterns for health applications. We'll blend Material's structure with warm, empathetic touches to create a caring companion feel.
+**Rationale**: Material Design 3's accessibility foundation paired with pastel florals creates a nurturing health companion. Soft, organic shapes and nature motifs reduce anxiety while maintaining functional clarity.
+
+---
+
+## Color System (Pastel & Floral Palette)
+
+**Primary Colors**:
+- Soft Lavender: #E8D5F2 (primary actions, active states)
+- Mint Green: #D4F1E8 (success, normal readings)
+- Peachy Rose: #FFD8CC (warm accents, comfort mode)
+- Soft Pink: #FFE5EC (backgrounds, cards)
+- Sage Green: #B8D4C8 (calm states, secondary actions)
+
+**Semantic Colors**:
+- Normal Heart Rate: Mint Green (#D4F1E8)
+- Elevated: Soft Amber (#FFE4B5)
+- Alert: Coral (#FFB3B3) - never bright red
+- Background: Off-white (#FEFBF6) with subtle peachy undertone
+- Text: Charcoal (#3A3A3A) for readability
+- Muted Text: Gray-Lavender (#9B8AA3)
+
+**Surface Treatment**:
+- Cards: White (#FFFFFF) with subtle drop shadows
+- Elevated surfaces: Slight gradient from white to pastel tint
+- Bottom navigation: White with soft lavender tint (#F9F6FC)
 
 ---
 
 ## Typography System
 
-**Primary Font**: Inter (Google Fonts)
-- Display: 32px/40px, Semi-bold - Hero headings, onboarding
-- Heading: 24px/32px, Semi-bold - Section titles, feature names
-- Subheading: 18px/24px, Medium - Card titles, labels
-- Body: 16px/24px, Regular - Primary content, descriptions
-- Caption: 14px/20px, Regular - Timestamps, metadata
-- Large Button Text: 18px/24px, Medium - Primary CTAs
-- Accessible Text: Minimum 16px for all interactive elements
+**Font**: Inter (Google Fonts)
+- Display: 32px/40px, Semi-bold
+- Heading: 24px/32px, Semi-bold  
+- Subheading: 18px/24px, Medium
+- Body: 16px/24px, Regular
+- Caption: 14px/20px, Regular
+- Minimum interactive text: 16px
 
 ---
 
 ## Layout & Spacing
 
-**Tailwind Units**: Standardize on 4, 6, 8, 12, 16 for consistency
+**Tailwind Units**: 4, 6, 8, 12, 16
 - Component padding: p-4 (mobile), p-6 (tablet+)
-- Section spacing: space-y-8 for grouped content
-- Card margins: m-4 between cards
+- Section spacing: space-y-8
+- Card margins: m-4
 - Safe zones: Top/bottom 12, sides 4 (mobile), 6 (tablet+)
-- Thumb-friendly touch targets: Minimum 48px (h-12) for all interactive elements
+- Touch targets: Minimum 48px (h-12)
 
-**Grid System**:
-- Single column mobile-first (< 768px)
-- 2-column for mood/stats displays (≥ 768px)
-- Dashboard cards use full-width stacking on mobile
+**Border Radius**: Organic, rounded aesthetic
+- Cards: rounded-2xl (16px)
+- Buttons: rounded-full (large CTAs), rounded-xl (secondary)
+- Input fields: rounded-xl
+- Modal corners: rounded-3xl
+
+---
+
+## Visual Language
+
+**Floral Accents**:
+- Subtle watercolor floral patterns in card headers (opacity 0.15)
+- Delicate leaf motifs in empty states
+- Blooming flower animation for comfort mode breathing circle
+- Organic curved lines replacing sharp dividers
+
+**Shapes & Patterns**:
+- Soft blob shapes for backgrounds (SVG organic forms)
+- Gentle wave patterns in hero sections
+- Rounded everything - no sharp corners
+- Subtle petal shapes for status indicators
 
 ---
 
 ## Core Components
 
 ### Navigation
-- **Bottom Tab Bar**: Fixed navigation with 4 primary sections (Heart Monitor, Comfort, Journal, Profile)
-- Large icons (32px) with labels underneath
-- Active state: Filled icon + accent color
-- Inactive: Outline icon + muted color
+- **Bottom Tab Bar**: White with soft lavender tint, floating effect (4px elevation)
+- Icons: Heroicons with 32px size, rounded variants preferred
+- Active: Lavender fill with small floral icon accent
+- Labels: 14px beneath icons
 
-### Heart Rate Monitor Interface
-- **Live Display Card**: Centered BPM reading (96px font size), pulsing animation synced to heartbeat
-- Finger placement guidance: Top overlay with camera feed + alignment guide (ring visual)
-- Status indicators: Color-coded zones (Green: normal, Amber: elevated, Red: alert)
-- Start/Stop button: Large circular FAB (64px), bottom-center placement
+### Heart Rate Monitor
+- **Live Display**: 96px BPM number in soft lavender
+- Pulsing circle: Gradient from mint to lavender, synchronized to heartbeat
+- Finger placement: Organic rounded rectangle guide with petal motif
+- Start button: 64px circular FAB in peachy rose, white icon
 
 ### Emergency Comfort Mode
-- **Fullscreen Takeover**: Gentle gradient background (calm blues/purples)
-- Breathing Circle: Center-screen, expanding/contracting animation (4-7-8 breathing pattern)
-- Affirmation Text: Top third, 24px font, gentle fade-in/out cycle
-- Emergency Actions: Bottom sheet with 3 large buttons:
-  - Call Emergency Contact (48px height, icon + label)
-  - Send Location (48px height)
-  - Exit to Safety Tips (48px height, outline style)
-
-### Accessibility Onboarding
-- **Card-Based Wizard**: One preference per screen
-- Each option: 64px height card with icon, title, description
-- Multi-select allowed: Checkboxes in top-right of cards
-- Voice prompt: "Tap or say the number of your choice"
-- Skip option always visible
+- **Fullscreen**: Gradient background (lavender → soft pink)
+- Breathing Circle: Blooming flower animation (petals expand/contract)
+- Affirmation Text: 24px in charcoal, top third, gentle fade
+- Action buttons: Soft pink background, rounded-full, 48px height
+- Floral pattern overlay: Subtle watercolor flowers at screen edges (opacity 0.1)
 
 ### Mood Journal
-- **Emoji Slider**: Horizontal 5-emoji scale (very sad to very happy)
-- Large touch targets: 56px per emoji
-- Selected state: Scale up 1.2x + subtle bounce
-- Optional text input: Expandable textarea below slider
-- Comic-style reflection cards: Pre-filled prompts in speech bubbles
+- **Emoji Slider**: 5 hand-drawn style faces in pastel colors
+- Touch targets: 56px circular zones
+- Selected: Soft glow effect (lavender shadow, 8px blur)
+- Entry cards: White with mint green left border (4px), floral corner accent
+- Text input: Rounded-xl with soft pink focus ring
+
+### Accessibility Onboarding
+- **Wizard Cards**: One preference per screen, white cards with floral header image
+- Options: 64px height, rounded-xl, soft shadows
+- Selected state: Lavender border (3px) + checkmark in mint circle
+- Voice prompt: Speech bubble style with peachy background
 
 ### Data Visualization
-- **Trend Graphs**: Line charts for heart rate over time
-- Simplified y-axis: Only show min/normal/max labels
-- Touch-to-reveal: Data point values on tap
-- Time range selector: Segmented control (Day/Week/Month)
+- **Trend Graphs**: Soft gradient fills below lines (mint → transparent)
+- Line colors: Lavender for heart rate, sage for HRV
+- Y-axis labels: Minimal, soft gray text
+- Time selector: Rounded-full segmented control in soft pink
 
 ---
 
-## Accessibility Architecture
+## Accessibility Features
 
-### Voice Commands
-- Floating mic button: Bottom-right corner, always visible
-- Voice feedback: Toast messages confirm actions
-- Supported commands: "Check my heart rate", "Start comfort mode", "Log my mood"
+**Voice Commands**:
+- Floating mic: Bottom-right, peachy rose circular button
+- Feedback: Toast with mint green background
 
-### Screen Reader Optimization
-- Semantic heading hierarchy on all screens
-- Alt text for all icons and graphs
-- Announced state changes: "Heart rate detected: 72 BPM"
-- Skip navigation links on complex screens
+**High Contrast Mode**:
+- Increases border weights to 4px
+- Replaces pastels with saturated equivalents
+- Maintains floral aesthetic with higher contrast patterns
 
-### High Contrast Mode
-- Toggle in settings
-- Increased border weights (2px → 4px)
-- Stronger color differentiation
-- No color-only indicators (always pair with icons/text)
-
-### Haptic Feedback
-- Subtle pulse: Heart rate detected
-- Double tap: Emergency mode activated
-- Long vibration: Abnormal reading alert
+**Haptic Feedback**:
+- Gentle pulses for all confirmations
+- Stronger for emergency mode
 
 ---
 
-## Color Philosophy
+## Animations (Minimal & Purposeful)
 
-**Emotion-Driven System** (colors specified in implementation):
-- Calm state: Cool, muted tones
-- Alert state: Warm, attention-grabbing tones
-- Success/normal: Balanced, reassuring tones
-- Interactive elements: High contrast against backgrounds
-
----
-
-## Key Interactions
-
-**Minimal Animations**:
-- Heart rate pulse: Subtle scale (1.0 → 1.05) synced to BPM
-- Breathing guide: Smooth scale + opacity transitions (3s duration)
-- Page transitions: Simple slide (300ms)
-- **NO** decorative parallax, scroll-triggered effects, or unnecessary motion
-
-**Touch Gestures**:
-- Swipe between journal entries
-- Long-press for voice command activation
-- Pull-to-refresh on trend screens
+- Heart pulse: 1.0 → 1.05 scale, mint glow
+- Breathing guide: 4s expansion cycle, petal-like organic easing
+- Page transitions: Soft slide with slight fade (300ms)
+- Button press: Subtle scale down (0.95) + shadow reduction
+- **NO** parallax, decorative scroll effects, or aggressive motion
 
 ---
 
 ## Images & Visual Assets
 
-**Icons**: Heroicons (CDN) - outline style for inactive, solid for active states
-**Illustrations**: Use placeholders for:
-- Onboarding screens: Friendly character demonstrating features
-- Empty states: Encouraging visuals ("No readings yet - let's start!")
-- Comfort mode backgrounds: Abstract calming patterns
+**Icons**: Heroicons (outline/solid) via CDN
+**Illustrations**:
+- Onboarding: Soft watercolor character with flowers
+- Empty states: Gentle botanical illustrations (potted plants, small blooms)
+- Comfort mode: Abstract pastel floral patterns
 
-**Hero Elements**: None - this is a utility app, not marketing. Lead with functionality.
+**Hero Elements**: None - utility app leads with functionality
 
----
-
-## Screen-Specific Layouts
-
-1. **Home/Dashboard**: Heart rate card (primary), quick stats grid (2-column: HRV, last reading), mood prompt card
-2. **Monitor Screen**: Camera viewfinder (60% height), placement guide overlay, BPM display below, start button
-3. **Comfort Mode**: Fullscreen breathing circle, top affirmation text, bottom action sheet
-4. **Journal**: Timeline of mood entries, FAB to add new entry
-5. **Profile**: Settings list, accessibility toggles grouped, emergency contacts section
+**Decorative Elements**:
+- Subtle floral watermarks in card corners
+- Organic wave dividers between sections
+- Soft gradient overlays on white surfaces
 
 ---
 
-**Critical Success Factors**:
-- Every interactive element ≥ 48px touch target
-- All features accessible via voice, touch, and screen reader
-- Emergency mode accessible within 2 taps from any screen
-- Clear visual feedback for all state changes
-- Offline-first architecture reflected in UI (no loading spinners without context)
+## Screen Layouts
+
+1. **Dashboard**: Heart rate card (white, floral corner accent), 2-column stats (mint/lavender backgrounds), mood prompt (soft pink)
+2. **Monitor**: Camera viewfinder (60% height), rounded organic guide overlay, BPM below in lavender, peachy FAB
+3. **Comfort Mode**: Fullscreen floral gradient, blooming breathing circle, pastel action buttons
+4. **Journal**: Timeline with alternating mint/pink entry cards, floating peachy FAB
+5. **Profile**: Grouped settings in white cards, floral section headers, emergency contacts in coral-tinted card
+
+---
+
+## Critical Principles
+
+- All interactive elements ≥ 48px
+- Maintain WCAG AA contrast despite pastels (use darker text)
+- Floral accents decorative only, never convey information alone
+- Rounded, organic shapes throughout - no harsh angles
+- Emergency features accessible within 2 taps
+- Nurturing aesthetic never compromises functional clarity

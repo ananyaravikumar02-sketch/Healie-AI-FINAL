@@ -15,7 +15,8 @@ export default function Monitor() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const animationFrameRef = useRef<number>();
-  const waitTimerRef = useRef<number>();
+  const isMonitoringRequestedRef = useRef(false);
+  const videoReadyHandlerRef = useRef<(() => void) | null>(null);
   const { toast} = useToast();
   const queryClient = useQueryClient();
 
@@ -67,6 +68,8 @@ export default function Monitor() {
   };
 
   const stopCamera = () => {
+    isMonitoringRequestedRef.current = false;
+    
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -74,8 +77,9 @@ export default function Monitor() {
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
     }
-    if (waitTimerRef.current) {
-      clearTimeout(waitTimerRef.current);
+    if (videoReadyHandlerRef.current && videoRef.current) {
+      videoRef.current.removeEventListener("loadedmetadata", videoReadyHandlerRef.current);
+      videoReadyHandlerRef.current = null;
     }
   };
 
@@ -139,9 +143,14 @@ export default function Monitor() {
       return;
     }
 
+    isMonitoringRequestedRef.current = true;
+
     // Wait for video to be ready using event listener
     if (videoRef.current) {
       const onVideoReady = () => {
+        // Only start if monitoring is still requested
+        if (!isMonitoringRequestedRef.current) return;
+        
         setIsMonitoring(true);
         analyzePPG();
         toast({
@@ -149,6 +158,8 @@ export default function Monitor() {
           description: "Place your fingertip over the camera lens",
         });
       };
+
+      videoReadyHandlerRef.current = onVideoReady;
 
       if (videoRef.current.readyState >= 2) {
         onVideoReady();
@@ -159,12 +170,16 @@ export default function Monitor() {
   };
 
   const stopMonitoring = () => {
+    isMonitoringRequestedRef.current = false;
     setIsMonitoring(false);
+    
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
     }
-    if (waitTimerRef.current) {
-      clearTimeout(waitTimerRef.current);
+    
+    if (videoReadyHandlerRef.current && videoRef.current) {
+      videoRef.current.removeEventListener("loadedmetadata", videoReadyHandlerRef.current);
+      videoReadyHandlerRef.current = null;
     }
 
     // Save reading if we have one
