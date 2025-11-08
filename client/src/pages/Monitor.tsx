@@ -15,7 +15,8 @@ export default function Monitor() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const animationFrameRef = useRef<number>();
-  const { toast } = useToast();
+  const waitTimerRef = useRef<number>();
+  const { toast} = useToast();
   const queryClient = useQueryClient();
 
   const saveReading = useMutation({
@@ -73,6 +74,9 @@ export default function Monitor() {
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
     }
+    if (waitTimerRef.current) {
+      clearTimeout(waitTimerRef.current);
+    }
   };
 
   const analyzePPG = () => {
@@ -84,6 +88,12 @@ export default function Monitor() {
 
     canvas.width = videoRef.current.videoWidth;
     canvas.height = videoRef.current.videoHeight;
+
+    // Skip if video hasn't loaded yet (width/height will be 0)
+    if (canvas.width === 0 || canvas.height === 0) {
+      animationFrameRef.current = requestAnimationFrame(analyzePPG);
+      return;
+    }
 
     context.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
     const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
@@ -129,19 +139,32 @@ export default function Monitor() {
       return;
     }
 
-    setIsMonitoring(true);
-    analyzePPG();
+    // Wait for video to be ready using event listener
+    if (videoRef.current) {
+      const onVideoReady = () => {
+        setIsMonitoring(true);
+        analyzePPG();
+        toast({
+          title: "Monitoring started",
+          description: "Place your fingertip over the camera lens",
+        });
+      };
 
-    toast({
-      title: "Monitoring started",
-      description: "Place your fingertip over the camera lens",
-    });
+      if (videoRef.current.readyState >= 2) {
+        onVideoReady();
+      } else {
+        videoRef.current.addEventListener("loadedmetadata", onVideoReady, { once: true });
+      }
+    }
   };
 
   const stopMonitoring = () => {
     setIsMonitoring(false);
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
+    }
+    if (waitTimerRef.current) {
+      clearTimeout(waitTimerRef.current);
     }
 
     // Save reading if we have one
