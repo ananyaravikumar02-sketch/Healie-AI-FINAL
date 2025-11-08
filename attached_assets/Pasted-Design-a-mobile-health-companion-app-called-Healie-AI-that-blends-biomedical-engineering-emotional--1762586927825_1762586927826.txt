@@ -1,0 +1,38 @@
+Design a mobile health companion app called Healie AI that blends biomedical engineering, emotional intelligence, and inclusive design. The app should detect heart rate using camera-based photoplethysmography (PPG), without requiring wearables or external sensors. It must be fully accessible to users with diverse disabilities and disorders, including cognitive, motor, sensory, and emotional challenges.
+
+Core Features:
+1. 	Heart Rate Detection:
+* 	Use rear camera + flash to capture fingertip PPG signal.
+* 	Apply signal processing (e.g., filtering, peak detection) to extract BPM.
+* 	Provide real-time feedback and visual cues for finger placement.
+2. 	Emergency Comfort Mode:
+* 	Triggered by abnormal heart rate or user distress.
+* 	Includes calming visuals, breathing guides, and Krishna/BTS-style affirmations.
+* 	Offers voice and touch options to call, message, or share location with emergency contacts.
+* 	Offline fallback: first-aid tips and local help suggestions.
+3. 	Accessibility Layer:
+* 	Voice command support for all major actions.
+* 	Large, high-contrast buttons and scalable fonts.
+* 	Screen reader compatibility with semantic labels and alt text.
+* 	Vibration/haptic feedback for silent alerts.
+* 	Customizable onboarding for accessibility preferences (e.g., “I use a screen reader”, “I get overwhelmed easily”).
+4. 	Emotional Intelligence Toolkit:
+* 	Mood journaling with emoji sliders or comic-style reflections.
+* 	“Healie Hug” mode for panic episodes.
+* 	Adaptive tone and visuals based on user state.
+5. 	Agentic Intelligence:
+* 	Proactive nudges (e.g., “Time for a pulse check?”).
+* 	Learns from user patterns to improve suggestions.
+* 	Behaves like a caring teammate, not just a tool.
+6. 	Biomedical Integration:
+* 	Heart rate variability analysis for stress detection.
+* 	Trend graphs linking vitals to sleep, hydration, and mood.
+* 	Ethical design for low-resource, offline, and disabled users.
+Design Goals:
+* 	Presentable MVP with working heart rate detection and comfort mode.
+* 	Inclusive UI that adapts to user needs.
+* 	Emotional and biomedical depth that differentiates it from generic mental health apps.
+Optional Extensions:
+* 	School or clinic mode for shared devices.
+* 	Community health station integration.
+* 	DIY sensor compatibility for low-cost expansion.
