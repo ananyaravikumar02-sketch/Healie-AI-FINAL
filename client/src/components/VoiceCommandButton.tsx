@@ -82,17 +82,17 @@ export function VoiceCommandButton({ onCommand, className = "" }: VoiceCommandBu
   return (
     <Button
       size="icon"
-      variant={isListening ? "default" : "ghost"}
+      variant={isListening ? "default" : "outline"}
       onClick={startListening}
       disabled={isListening}
-      className={className}
+      className={`${className} ${isListening ? 'bg-primary' : 'bg-accent/80 backdrop-blur-sm border-accent-foreground/20'} rounded-full h-14 w-14`}
       data-testid="button-voice-command"
       aria-label={isListening ? "Listening for voice command" : "Activate voice command"}
     >
       {isListening ? (
-        <MicOff className="h-5 w-5 animate-pulse" aria-hidden="true" />
+        <MicOff className="h-6 w-6 animate-pulse" aria-hidden="true" />
       ) : (
-        <Mic className="h-5 w-5" aria-hidden="true" />
+        <Mic className="h-6 w-6" aria-hidden="true" />
       )}
     </Button>
   );

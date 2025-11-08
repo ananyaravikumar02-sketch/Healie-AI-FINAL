@@ -49,7 +49,7 @@ function Router() {
       {location !== "/onboarding" && (
         <VoiceCommandButton
           onCommand={handleVoiceCommand}
-          className="fixed bottom-20 right-4 z-40"
+          className="fixed bottom-20 right-4 z-50 shadow-lg"
         />
       )}
 
