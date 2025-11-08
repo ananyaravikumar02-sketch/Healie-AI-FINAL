@@ -81,6 +81,13 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        // Health-specific colors
+        health: {
+          normal: "hsl(var(--health-normal) / <alpha-value>)",
+          elevated: "hsl(var(--health-elevated) / <alpha-value>)",
+          alert: "hsl(var(--health-alert) / <alpha-value>)",
+          calm: "hsl(var(--health-calm) / <alpha-value>)",
+        },
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
@@ -96,10 +103,35 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "pulse-heart": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.05)" },
+        },
+        "breathe-in": {
+          "0%": { transform: "scale(0.8)", opacity: "0.6" },
+          "100%": { transform: "scale(1.2)", opacity: "1" },
+        },
+        "breathe-out": {
+          "0%": { transform: "scale(1.2)", opacity: "1" },
+          "100%": { transform: "scale(0.8)", opacity: "0.6" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "slide-up": {
+          "0%": { transform: "translateY(20px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-heart": "pulse-heart 1s ease-in-out infinite",
+        "breathe-in": "breathe-in 4s ease-in-out",
+        "breathe-out": "breathe-out 7s ease-in-out",
+        "fade-in": "fade-in 0.5s ease-out",
+        "slide-up": "slide-up 0.3s ease-out",
       },
     },
   },

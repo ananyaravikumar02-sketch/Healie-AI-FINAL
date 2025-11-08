@@ -1,37 +1,138 @@
-import { type User, type InsertUser } from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import type {
+  HeartRateReading,
+  InsertHeartRateReading,
+  MoodEntry,
+  InsertMoodEntry,
+  EmergencyContact,
+  InsertEmergencyContact,
+  AccessibilityPreferences,
+  InsertAccessibilityPreferences,
+} from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Heart Rate Readings
+  getHeartRateReadings(): Promise<HeartRateReading[]>;
+  createHeartRateReading(reading: InsertHeartRateReading): Promise<HeartRateReading>;
+
+  // Mood Entries
+  getMoodEntries(): Promise<MoodEntry[]>;
+  createMoodEntry(entry: InsertMoodEntry): Promise<MoodEntry>;
+
+  // Emergency Contacts
+  getEmergencyContacts(): Promise<EmergencyContact[]>;
+  createEmergencyContact(contact: InsertEmergencyContact): Promise<EmergencyContact>;
+  deleteEmergencyContact(id: string): Promise<void>;
+
+  // Accessibility Preferences
+  getAccessibilityPreferences(): Promise<AccessibilityPreferences | undefined>;
+  updateAccessibilityPreferences(
+    prefs: Partial<InsertAccessibilityPreferences>
+  ): Promise<AccessibilityPreferences>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private heartRateReadings: Map<string, HeartRateReading>;
+  private moodEntries: Map<string, MoodEntry>;
+  private emergencyContacts: Map<string, EmergencyContact>;
+  private accessibilityPreferences: AccessibilityPreferences | undefined;
 
   constructor() {
-    this.users = new Map();
+    this.heartRateReadings = new Map();
+    this.moodEntries = new Map();
+    this.emergencyContacts = new Map();
+    this.accessibilityPreferences = undefined;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  // Heart Rate Readings
+  async getHeartRateReadings(): Promise<HeartRateReading[]> {
+    return Array.from(this.heartRateReadings.values()).sort(
+      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createHeartRateReading(reading: InsertHeartRateReading): Promise<HeartRateReading> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const newReading: HeartRateReading = {
+      ...reading,
+      id,
+      timestamp: new Date(),
+    };
+    this.heartRateReadings.set(id, newReading);
+    return newReading;
+  }
+
+  // Mood Entries
+  async getMoodEntries(): Promise<MoodEntry[]> {
+    return Array.from(this.moodEntries.values()).sort(
+      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+    );
+  }
+
+  async createMoodEntry(entry: InsertMoodEntry): Promise<MoodEntry> {
+    const id = randomUUID();
+    const newEntry: MoodEntry = {
+      ...entry,
+      id,
+      timestamp: new Date(),
+    };
+    this.moodEntries.set(id, newEntry);
+    return newEntry;
+  }
+
+  // Emergency Contacts
+  async getEmergencyContacts(): Promise<EmergencyContact[]> {
+    return Array.from(this.emergencyContacts.values()).sort((a, b) => {
+      // Primary contacts first
+      if (a.isPrimary && !b.isPrimary) return -1;
+      if (!a.isPrimary && b.isPrimary) return 1;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  async createEmergencyContact(contact: InsertEmergencyContact): Promise<EmergencyContact> {
+    const id = randomUUID();
+    const newContact: EmergencyContact = {
+      ...contact,
+      id,
+    };
+    this.emergencyContacts.set(id, newContact);
+    return newContact;
+  }
+
+  async deleteEmergencyContact(id: string): Promise<void> {
+    this.emergencyContacts.delete(id);
+  }
+
+  // Accessibility Preferences
+  async getAccessibilityPreferences(): Promise<AccessibilityPreferences | undefined> {
+    return this.accessibilityPreferences;
+  }
+
+  async updateAccessibilityPreferences(
+    prefs: Partial<InsertAccessibilityPreferences>
+  ): Promise<AccessibilityPreferences> {
+    if (!this.accessibilityPreferences) {
+      const id = randomUUID();
+      this.accessibilityPreferences = {
+        id,
+        useScreenReader: false,
+        useVoiceCommands: false,
+        useHighContrast: false,
+        useHapticFeedback: true,
+        reducedMotion: false,
+        largeText: false,
+        updatedAt: new Date(),
+        ...prefs,
+      };
+    } else {
+      this.accessibilityPreferences = {
+        ...this.accessibilityPreferences,
+        ...prefs,
+        updatedAt: new Date(),
+      };
+    }
+    return this.accessibilityPreferences;
   }
 }
 
