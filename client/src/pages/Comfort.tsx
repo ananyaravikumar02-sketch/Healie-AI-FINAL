@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Phone, MapPin, X, Heart } from "lucide-react";
+import { Phone, MapPin, X, Heart, Volume2, VolumeX } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { EmergencyContact } from "@shared/schema";
 
@@ -16,17 +16,87 @@ const affirmations = [
   "Your feelings are valid. Be gentle with yourself.",
 ];
 
+const verbalInstructions = {
+  welcome: "I'm here with you. Let's breathe together. You are safe, and this moment will pass.",
+  breathIn: "Breathe in slowly through your nose. One, two, three, four.",
+  hold: "Hold your breath gently. You're doing great.",
+  breathOut: "Now breathe out slowly through your mouth. Let go of the tension.",
+  affirmation: [
+    "You are safe. Everything you're feeling is temporary.",
+    "You are stronger than you know. This feeling will pass.",
+    "You are not alone. Help is available, and you will get through this.",
+    "Be gentle with yourself. Your feelings are valid.",
+    "You've overcome challenges before. You can do this.",
+    "Take it one moment at a time. You're doing wonderfully.",
+  ],
+  grounding: [
+    "Let's ground ourselves. Notice five things you can see around you.",
+    "Now notice four things you can touch. Feel the surface beneath you.",
+    "Notice three things you can hear. Listen to the sounds around you.",
+    "Notice two things you can smell. Take a gentle breath.",
+    "Notice one thing you can taste. You are here, in this moment, and you are safe.",
+  ],
+  copingTips: [
+    "Remember, panic attacks cannot harm you. They are uncomfortable, but they will pass.",
+    "Focus on your breathing. Slow, deep breaths help calm your nervous system.",
+    "If you need support, your emergency contacts are ready to help. Don't hesitate to reach out.",
+    "Try to stay in the present moment. Notice what's around you right now.",
+  ],
+};
+
 export default function Comfort() {
   const [isActive, setIsActive] = useState(false);
   const [currentAffirmation, setCurrentAffirmation] = useState(0);
   const [breathPhase, setBreathPhase] = useState<"in" | "hold" | "out">("in");
   const [breathProgress, setBreathProgress] = useState(0);
+  const [isVoiceGuidanceEnabled, setIsVoiceGuidanceEnabled] = useState(true);
+  const [hasSpokenWelcome, setHasSpokenWelcome] = useState(false);
+  const [cycleCount, setCycleCount] = useState(0);
+  const lastSpokenPhaseRef = useRef<string>("");
+  const speechSynthRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const { data: emergencyContacts = [] } = useQuery<EmergencyContact[]>({
     queryKey: ["/api/emergency-contacts"],
   });
 
-  // Breathing pattern: 4-7-8 technique
+  // Speech synthesis helper
+  const speak = (text: string, rate: number = 0.85) => {
+    if (!isVoiceGuidanceEnabled || typeof window === 'undefined' || !window.speechSynthesis) return;
+
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = rate;
+    utterance.pitch = 0.9;
+    utterance.volume = 0.8;
+    
+    // Use a calming voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const calmVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Samantha')) || voices[0];
+    if (calmVoice) {
+      utterance.voice = calmVoice;
+    }
+
+    speechSynthRef.current = utterance;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // Welcome message when comfort mode activates
+  useEffect(() => {
+    if (isActive && !hasSpokenWelcome && isVoiceGuidanceEnabled) {
+      setTimeout(() => {
+        speak(verbalInstructions.welcome, 0.8);
+      }, 500);
+      setHasSpokenWelcome(true);
+    } else if (!isActive) {
+      setHasSpokenWelcome(false);
+      setCycleCount(0);
+      window.speechSynthesis?.cancel();
+    }
+  }, [isActive, hasSpokenWelcome, isVoiceGuidanceEnabled]);
+
+  // Breathing pattern: 4-7-8 technique with verbal guidance
   useEffect(() => {
     if (!isActive) return;
 
@@ -48,19 +118,51 @@ export default function Comfort() {
       setBreathPhase(currentPhase.name);
 
       if (elapsed >= currentPhase.duration) {
-        phaseIndex = (phaseIndex + 1) % phases.length;
+        const nextPhaseIndex = (phaseIndex + 1) % phases.length;
+        const nextPhase = phases[nextPhaseIndex];
+        
+        // Speak instructions for next phase
+        if (isVoiceGuidanceEnabled && nextPhase.name !== lastSpokenPhaseRef.current) {
+          if (nextPhase.name === "in") {
+            speak(verbalInstructions.breathIn);
+          } else if (nextPhase.name === "hold") {
+            speak(verbalInstructions.hold);
+          } else if (nextPhase.name === "out") {
+            speak(verbalInstructions.breathOut);
+          }
+          lastSpokenPhaseRef.current = nextPhase.name;
+        }
+        
+        phaseIndex = nextPhaseIndex;
         startTime = Date.now();
         
-        // Change affirmation every cycle
+        // Change affirmation and provide additional guidance every 3 cycles
         if (phaseIndex === 0) {
+          const newCycleCount = cycleCount + 1;
+          setCycleCount(newCycleCount);
           setCurrentAffirmation((prev) => (prev + 1) % affirmations.length);
+          
+          // Provide grounding exercise every 3 cycles
+          if (newCycleCount > 0 && newCycleCount % 3 === 0 && isVoiceGuidanceEnabled) {
+            const groundingIndex = Math.floor((newCycleCount / 3 - 1) % verbalInstructions.grounding.length);
+            setTimeout(() => {
+              speak(verbalInstructions.grounding[groundingIndex], 0.75);
+            }, 2000);
+          }
+          // Provide affirmation every 2 cycles
+          else if (newCycleCount > 0 && newCycleCount % 2 === 0 && isVoiceGuidanceEnabled) {
+            const affIndex = Math.floor((newCycleCount / 2 - 1) % verbalInstructions.affirmation.length);
+            setTimeout(() => {
+              speak(verbalInstructions.affirmation[affIndex], 0.75);
+            }, 2000);
+          }
         }
       }
     };
 
     const interval = setInterval(updateBreath, 50);
     return () => clearInterval(interval);
-  }, [isActive]);
+  }, [isActive, isVoiceGuidanceEnabled, cycleCount]);
 
   // Haptic feedback on activation
   useEffect(() => {
@@ -160,6 +262,22 @@ export default function Comfort() {
             <circle cx="180" cy="140" r="20" fill="currentColor" opacity="0.2"/>
           </svg>
         </div>
+        {/* Voice Guidance Toggle */}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute top-4 left-4 text-white hover:bg-white/20"
+          onClick={() => setIsVoiceGuidanceEnabled(!isVoiceGuidanceEnabled)}
+          data-testid="button-toggle-voice-guidance"
+          aria-label={isVoiceGuidanceEnabled ? "Disable voice guidance" : "Enable voice guidance"}
+        >
+          {isVoiceGuidanceEnabled ? (
+            <Volume2 className="h-6 w-6" aria-hidden="true" />
+          ) : (
+            <VolumeX className="h-6 w-6" aria-hidden="true" />
+          )}
+        </Button>
+
         {/* Close Button */}
         <Button
           variant="ghost"

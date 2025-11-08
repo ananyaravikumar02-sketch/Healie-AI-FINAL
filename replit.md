@@ -9,6 +9,14 @@ Healie AI is a compassionate mobile health companion application that combines b
 **Status**: ✅ Ready for User Testing & Deployment
 
 ## Recent Changes (November 08, 2025)
+- ✅ **Verbal AI Comfort Mode Instructions**: Text-to-speech crisis guidance system
+  - Welcome message when comfort mode activates
+  - Spoken breathing instructions (inhale, hold, exhale) synced with visual animation
+  - Calming affirmations spoken every 2 breathing cycles
+  - Grounding exercises (5-4-3-2-1 technique) spoken every 3 cycles
+  - Coping tips for panic attacks and crisis management
+  - Toggleable voice guidance with speaker icon (top-left in comfort mode)
+  - Uses Web Speech API for natural-sounding voice
 - ✅ **Comprehensive Voice Command System**: Context-aware task completion on all pages
   - Monitor: "Start monitor" / "Stop monitor" to control heart rate measurement
   - Comfort: "Activate" / "Help" / "Calm me" to start breathing exercises, "Call" for emergency contact
@@ -62,8 +70,15 @@ Healie AI is a compassionate mobile health companion application that combines b
 
 #### 2. Emergency Comfort Mode
 - Fullscreen calming interface with gradient backgrounds
-- 4-7-8 breathing technique visualization
-- Rotating affirmations for emotional support
+- 4-7-8 breathing technique visualization with blooming flower animation
+- **Verbal AI Guidance**: Text-to-speech instructions for crisis support
+  - Welcome message: "I'm here with you. Let's breathe together."
+  - Breathing instructions: Guides user through inhale, hold, exhale phases
+  - Calming affirmations: Spoken every 2 breathing cycles
+  - Grounding exercises: 5-4-3-2-1 technique spoken every 3 cycles
+  - Coping tips: Evidence-based crisis management strategies
+  - Toggle button for users who prefer silence
+- Rotating visual affirmations for emotional support
 - Quick access to emergency contacts
 - Location sharing capability
 - Offline safety tips

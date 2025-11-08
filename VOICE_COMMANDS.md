@@ -32,13 +32,22 @@ Click the peachy microphone button (bottom-right corner) to activate voice comma
 
 ## 🌸 Emergency Comfort Mode Commands (Comfort Page)
 
+### Verbal AI Guidance
+When comfort mode is active, the AI provides **spoken instructions** to guide you through crisis moments:
+- **Welcome**: "I'm here with you. Let's breathe together. You are safe, and this moment will pass."
+- **Breathing**: "Breathe in slowly through your nose. One, two, three, four."
+- **Affirmations**: Calming statements every 2 breathing cycles
+- **Grounding**: 5-4-3-2-1 technique every 3 breathing cycles
+- **Toggle**: Click speaker icon (top-left) to enable/disable voice guidance
+
+### Voice Commands
 | Say This | Action |
 |----------|--------|
-| "Activate" | Start breathing exercises |
-| "Start" | Start breathing exercises |
-| "Help" | Start breathing exercises |
-| "Calm me" | Start breathing exercises |
-| "Breathe" | Start breathing exercises |
+| "Activate" | Start breathing exercises with verbal guidance |
+| "Start" | Start breathing exercises with verbal guidance |
+| "Help" | Start breathing exercises with verbal guidance |
+| "Calm me" | Start breathing exercises with verbal guidance |
+| "Breathe" | Start breathing exercises with verbal guidance |
 | "Stop" | Exit comfort mode |
 | "Exit" | Exit comfort mode |
 | "Close" | Exit comfort mode |
