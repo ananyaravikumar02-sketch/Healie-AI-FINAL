@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -65,6 +65,45 @@ export default function Journal() {
       note: note.trim() || null,
     });
   };
+
+  // Voice command handler
+  useEffect(() => {
+    const handleVoiceCommand = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const command = customEvent.detail.command.toLowerCase();
+      
+      // Mood selection via voice
+      if (command.includes("very sad") || command.includes("terrible")) {
+        setSelectedMood(1);
+        setIsDialogOpen(true);
+      } else if (command.includes("sad") && !command.includes("very")) {
+        setSelectedMood(2);
+        setIsDialogOpen(true);
+      } else if (command.includes("neutral") || command.includes("okay")) {
+        setSelectedMood(3);
+        setIsDialogOpen(true);
+      } else if (command.includes("happy") && !command.includes("very")) {
+        setSelectedMood(4);
+        setIsDialogOpen(true);
+      } else if (command.includes("very happy") || command.includes("great") || command.includes("wonderful")) {
+        setSelectedMood(5);
+        setIsDialogOpen(true);
+      } else if (command.includes("log mood") || command.includes("add mood") || command.includes("record mood")) {
+        setIsDialogOpen(true);
+      } else if (command.includes("submit") || command.includes("save mood")) {
+        if (selectedMood !== null) {
+          handleSubmit();
+        }
+      } else if (command.includes("cancel") || command.includes("close")) {
+        setIsDialogOpen(false);
+        setSelectedMood(null);
+        setNote("");
+      }
+    };
+    
+    window.addEventListener('voiceCommand', handleVoiceCommand);
+    return () => window.removeEventListener('voiceCommand', handleVoiceCommand);
+  }, [selectedMood, note]);
 
   const formatDate = (timestamp: string | Date) => {
     const date = new Date(timestamp);

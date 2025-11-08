@@ -188,11 +188,37 @@ export default function Monitor() {
     }
   };
 
+  // Voice command handler
   useEffect(() => {
+    const handleVoiceCommand = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const command = customEvent.detail.command.toLowerCase();
+      
+      if (command.includes("start") && (command.includes("monitor") || command.includes("measure") || command.includes("check"))) {
+        if (!isMonitoring) {
+          startMonitoring();
+          toast({
+            title: "Voice command executed",
+            description: "Starting heart rate monitoring",
+          });
+        }
+      } else if (command.includes("stop") && (command.includes("monitor") || command.includes("measure"))) {
+        if (isMonitoring) {
+          stopMonitoring();
+          toast({
+            title: "Voice command executed",
+            description: "Stopping heart rate monitoring",
+          });
+        }
+      }
+    };
+    
+    window.addEventListener('voiceCommand', handleVoiceCommand);
     return () => {
+      window.removeEventListener('voiceCommand', handleVoiceCommand);
       stopCamera();
     };
-  }, []);
+  }, [isMonitoring]);
 
   const getStatusColor = () => {
     switch (status) {

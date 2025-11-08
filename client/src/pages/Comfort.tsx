@@ -69,6 +69,29 @@ export default function Comfort() {
     }
   }, [isActive]);
 
+  // Voice command handler
+  useEffect(() => {
+    const handleVoiceCommand = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const command = customEvent.detail.command.toLowerCase();
+      
+      if (command.includes("activate") || command.includes("start") || command.includes("help") || command.includes("calm me") || command.includes("breathe")) {
+        if (!isActive) {
+          setIsActive(true);
+        }
+      } else if (command.includes("stop") || command.includes("exit") || command.includes("close")) {
+        if (isActive) {
+          setIsActive(false);
+        }
+      } else if (command.includes("call") && emergencyContacts.length > 0) {
+        handleCall(emergencyContacts[0].phone);
+      }
+    };
+    
+    window.addEventListener('voiceCommand', handleVoiceCommand);
+    return () => window.removeEventListener('voiceCommand', handleVoiceCommand);
+  }, [isActive, emergencyContacts]);
+
   const handleCall = (phone: string) => {
     window.location.href = `tel:${phone}`;
   };

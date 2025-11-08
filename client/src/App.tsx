@@ -19,17 +19,20 @@ function Router() {
   const [location, setLocation] = useLocation();
 
   const handleVoiceCommand = (command: string) => {
-    // Parse common voice commands
-    if (command.includes("check") && (command.includes("heart") || command.includes("pulse"))) {
+    // Broadcast voice command to active page via custom event
+    window.dispatchEvent(new CustomEvent('voiceCommand', { detail: { command } }));
+    
+    // Navigation commands (always work globally)
+    if (command.includes("go to home") || command.includes("home page")) {
       setLocation("/");
-    } else if (command.includes("comfort") || command.includes("calm") || command.includes("help")) {
+    } else if (command.includes("go to comfort") || command.includes("open comfort")) {
       setLocation("/comfort");
-    } else if (command.includes("mood") || command.includes("journal")) {
+    } else if (command.includes("go to journal") || command.includes("open journal")) {
       setLocation("/journal");
-    } else if (command.includes("profile") || command.includes("settings")) {
+    } else if (command.includes("go to profile") || command.includes("open profile") || command.includes("open settings")) {
       setLocation("/profile");
-    } else if (command.includes("monitor") || command.includes("measure")) {
-      setLocation("/");
+    } else if (command.includes("go to monitor") || command.includes("open monitor")) {
+      setLocation("/monitor");
     }
   };
 

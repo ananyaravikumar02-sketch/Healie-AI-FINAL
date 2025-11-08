@@ -9,6 +9,14 @@ Healie AI is a compassionate mobile health companion application that combines b
 **Status**: ✅ Ready for User Testing & Deployment
 
 ## Recent Changes (November 08, 2025)
+- ✅ **Comprehensive Voice Command System**: Context-aware task completion on all pages
+  - Monitor: "Start monitor" / "Stop monitor" to control heart rate measurement
+  - Comfort: "Activate" / "Help" / "Calm me" to start breathing exercises, "Call" for emergency contact
+  - Journal: "Very sad" / "Happy" / etc. to select moods, "Save mood" to submit, "Log mood" to open dialog
+  - Profile: "Dark mode" / "Enable dark mode" to toggle theme, "Add contact" to create emergency contact
+  - Navigation: "Go to [page]" works globally from any page
+- ✅ Enhanced voice button visibility: Larger (56px), peachy accent background, shadow, z-index 50
+- ✅ Created VOICE_COMMANDS.md reference guide with all available commands
 - ✅ Completed full-stack MVP implementation with all core features
 - ✅ Fixed all emoji usage by replacing with Lucide icon components (Frown, Meh, Minus, Smile, Laugh, BookOpen)
 - ✅ Added comprehensive data-testid attributes to all interactive elements for automated testing
@@ -80,6 +88,18 @@ Healie AI is a compassionate mobile health companion application that combines b
 - Primary contact designation
 - One-tap calling and messaging
 - Relationship tracking
+
+#### 6. Voice Command System
+- **Context-Aware Task Completion**: Each page responds to relevant voice commands
+- **Large Peachy Microphone Button**: 56px floating button with accent background, shadows, and z-index 50
+- **Global Navigation**: "Go to [page]" works from anywhere
+- **Monitor Page**: Start/stop heart rate measurements hands-free
+- **Comfort Page**: Activate breathing exercises, call emergency contacts
+- **Journal Page**: Select moods (very sad to very happy), submit entries, open dialogs
+- **Profile Page**: Toggle dark mode, add emergency contacts
+- **Toast Feedback**: Visual confirmation for all executed voice commands
+- **Event-Based Architecture**: Custom 'voiceCommand' events broadcast to active page
+- See VOICE_COMMANDS.md for complete reference
 
 ### File Structure
 ```

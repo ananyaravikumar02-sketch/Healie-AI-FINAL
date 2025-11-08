@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -111,6 +111,45 @@ export default function Profile() {
       localStorage.setItem("theme", newMode ? "dark" : "light");
     }
   };
+
+  // Voice command handler
+  useEffect(() => {
+    const handleVoiceCommand = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      const command = customEvent.detail.command.toLowerCase();
+      
+      if (command.includes("dark mode") || command.includes("night mode")) {
+        if (command.includes("enable") || command.includes("turn on") || command.includes("activate")) {
+          if (!isDarkMode) {
+            toggleDarkMode();
+            toast({
+              title: "Voice command executed",
+              description: "Dark mode enabled",
+            });
+          }
+        } else if (command.includes("disable") || command.includes("turn off") || command.includes("deactivate")) {
+          if (isDarkMode) {
+            toggleDarkMode();
+            toast({
+              title: "Voice command executed",
+              description: "Dark mode disabled",
+            });
+          }
+        } else {
+          toggleDarkMode();
+          toast({
+            title: "Voice command executed",
+            description: `Dark mode ${!isDarkMode ? 'enabled' : 'disabled'}`,
+          });
+        }
+      } else if (command.includes("add contact") || command.includes("new contact")) {
+        setIsContactDialogOpen(true);
+      }
+    };
+    
+    window.addEventListener('voiceCommand', handleVoiceCommand);
+    return () => window.removeEventListener('voiceCommand', handleVoiceCommand);
+  }, [isDarkMode]);
 
   const handleAddContact = () => {
     if (!contactForm.name || !contactForm.phone) {
