@@ -76,7 +76,19 @@ export default function Home() {
   };
 
   return (
-    <div className="pb-24 px-4 pt-6 max-w-2xl mx-auto space-y-6 animate-fade-in">
+    <div className="pb-24 px-4 pt-6 max-w-2xl mx-auto space-y-6 animate-fade-in relative">
+      {/* Decorative floral elements */}
+      <div className="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+        <svg viewBox="0 0 100 100" className="w-full h-full text-primary">
+          <circle cx="50" cy="20" r="8" fill="currentColor" opacity="0.6"/>
+          <circle cx="35" cy="35" r="8" fill="currentColor" opacity="0.5"/>
+          <circle cx="65" cy="35" r="8" fill="currentColor" opacity="0.5"/>
+          <circle cx="50" cy="50" r="12" fill="currentColor" opacity="0.7"/>
+          <circle cx="25" cy="55" r="6" fill="currentColor" opacity="0.4"/>
+          <circle cx="75" cy="55" r="6" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+      
       <div>
         <h1 className="text-3xl font-semibold text-foreground mb-2">
           Welcome to Healie AI
@@ -87,7 +99,15 @@ export default function Home() {
       </div>
 
       {/* Heart Rate Card */}
-      <Card className="overflow-hidden" data-testid="card-heart-rate">
+      <Card className="overflow-hidden relative" data-testid="card-heart-rate">
+        {/* Floral corner accent */}
+        <div className="absolute top-0 right-0 w-16 h-16 opacity-5 pointer-events-none">
+          <svg viewBox="0 0 50 50" className="w-full h-full text-health-normal">
+            <circle cx="40" cy="10" r="6" fill="currentColor"/>
+            <circle cx="30" cy="20" r="5" fill="currentColor"/>
+            <circle cx="20" cy="30" r="4" fill="currentColor"/>
+          </svg>
+        </div>
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
           <CardTitle className="text-lg font-semibold">Heart Rate</CardTitle>
           <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -169,7 +189,15 @@ export default function Home() {
       )}
 
       {/* Mood Prompt Card */}
-      <Card data-testid="card-mood-prompt">
+      <Card className="relative" data-testid="card-mood-prompt">
+        {/* Petal decoration */}
+        <div className="absolute bottom-0 left-0 w-20 h-20 opacity-5 pointer-events-none">
+          <svg viewBox="0 0 50 50" className="w-full h-full text-accent">
+            <ellipse cx="25" cy="40" rx="8" ry="12" fill="currentColor" transform="rotate(-30 25 40)"/>
+            <ellipse cx="25" cy="40" rx="8" ry="12" fill="currentColor" transform="rotate(30 25 40)"/>
+            <circle cx="25" cy="40" r="5" fill="currentColor"/>
+          </svg>
+        </div>
         <CardHeader>
           <CardTitle className="text-lg font-semibold">How are you feeling?</CardTitle>
         </CardHeader>

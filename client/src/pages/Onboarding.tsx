@@ -95,8 +95,29 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary/5 to-health-calm/10">
-      <div className="max-w-2xl w-full space-y-8 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-primary/5 to-health-calm/10 relative overflow-hidden">
+      {/* Floral background elements */}
+      <div className="absolute top-10 left-10 w-40 h-40 opacity-5 pointer-events-none">
+        <svg viewBox="0 0 100 100" className="w-full h-full text-primary">
+          <circle cx="50" cy="30" r="12" fill="currentColor"/>
+          <circle cx="30" cy="50" r="12" fill="currentColor"/>
+          <circle cx="70" cy="50" r="12" fill="currentColor"/>
+          <circle cx="50" cy="70" r="12" fill="currentColor"/>
+          <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.7"/>
+        </svg>
+      </div>
+      <div className="absolute bottom-10 right-10 w-48 h-48 opacity-5 pointer-events-none">
+        <svg viewBox="0 0 120 120" className="w-full h-full text-accent">
+          <ellipse cx="60" cy="30" rx="18" ry="28" fill="currentColor"/>
+          <ellipse cx="90" cy="60" rx="18" ry="28" fill="currentColor" transform="rotate(60 60 60)"/>
+          <ellipse cx="90" cy="60" rx="18" ry="28" fill="currentColor" transform="rotate(120 60 60)"/>
+          <ellipse cx="60" cy="90" rx="18" ry="28" fill="currentColor"/>
+          <ellipse cx="30" cy="60" rx="18" ry="28" fill="currentColor" transform="rotate(-60 60 60)"/>
+          <ellipse cx="30" cy="60" rx="18" ry="28" fill="currentColor" transform="rotate(-120 60 60)"/>
+          <circle cx="60" cy="60" r="20" fill="currentColor" opacity="0.6"/>
+        </svg>
+      </div>
+      <div className="max-w-2xl w-full space-y-8 animate-fade-in relative z-10">
         {/* Header */}
         <div className="text-center space-y-4">
           <div className="flex justify-center">

@@ -115,7 +115,28 @@ export default function Comfort() {
 
   if (isActive) {
     return (
-      <div className="fixed inset-0 z-50 bg-gradient-to-br from-health-calm via-primary/20 to-health-calm animate-fade-in">
+      <div className="fixed inset-0 z-50 bg-gradient-to-br from-health-calm via-primary/20 to-health-calm animate-fade-in relative overflow-hidden">
+        {/* Floral watercolor patterns at edges */}
+        <div className="absolute top-0 left-0 w-64 h-64 opacity-10 pointer-events-none">
+          <svg viewBox="0 0 200 200" className="w-full h-full text-white">
+            <circle cx="60" cy="60" r="30" fill="currentColor" opacity="0.3"/>
+            <circle cx="40" cy="90" r="25" fill="currentColor" opacity="0.25"/>
+            <circle cx="80" cy="90" r="25" fill="currentColor" opacity="0.25"/>
+            <circle cx="60" cy="120" r="20" fill="currentColor" opacity="0.2"/>
+            <circle cx="100" cy="60" r="20" fill="currentColor" opacity="0.2"/>
+            <circle cx="20" cy="60" r="20" fill="currentColor" opacity="0.2"/>
+          </svg>
+        </div>
+        <div className="absolute bottom-0 right-0 w-64 h-64 opacity-10 pointer-events-none">
+          <svg viewBox="0 0 200 200" className="w-full h-full text-white">
+            <circle cx="140" cy="140" r="30" fill="currentColor" opacity="0.3"/>
+            <circle cx="120" cy="110" r="25" fill="currentColor" opacity="0.25"/>
+            <circle cx="160" cy="110" r="25" fill="currentColor" opacity="0.25"/>
+            <circle cx="140" cy="80" r="20" fill="currentColor" opacity="0.2"/>
+            <circle cx="100" cy="140" r="20" fill="currentColor" opacity="0.2"/>
+            <circle cx="180" cy="140" r="20" fill="currentColor" opacity="0.2"/>
+          </svg>
+        </div>
         {/* Close Button */}
         <Button
           variant="ghost"
@@ -139,10 +160,10 @@ export default function Comfort() {
           </p>
         </div>
 
-        {/* Breathing Circle */}
+        {/* Breathing Circle - Blooming Flower Design */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <div
-            className="w-64 h-64 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center transition-all duration-300 ease-in-out"
+            className="relative w-64 h-64 flex items-center justify-center transition-all duration-300 ease-in-out"
             style={{
               transform: `scale(${getBreathScale()})`,
               opacity: getBreathOpacity(),
@@ -150,7 +171,17 @@ export default function Comfort() {
             aria-live="polite"
             aria-label={`Breathe ${breathPhase}: ${breathPhase === "in" ? "Inhale" : breathPhase === "hold" ? "Hold" : "Exhale"}`}
           >
-            <div className="text-center text-white">
+            {/* Flower petals - blooming effect */}
+            <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
+              <ellipse cx="100" cy="60" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3"/>
+              <ellipse cx="140" cy="100" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3" transform="rotate(60 100 100)"/>
+              <ellipse cx="140" cy="100" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3" transform="rotate(120 100 100)"/>
+              <ellipse cx="100" cy="140" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3"/>
+              <ellipse cx="60" cy="100" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3" transform="rotate(-60 100 100)"/>
+              <ellipse cx="60" cy="100" rx="30" ry="50" fill="white" opacity="0.3" fillOpacity="0.3" transform="rotate(-120 100 100)"/>
+              <circle cx="100" cy="100" r="45" fill="white" opacity="0.4" fillOpacity="0.4"/>
+            </svg>
+            <div className="relative text-center text-white z-10">
               <Heart className="h-12 w-12 mx-auto mb-2" aria-hidden="true" />
               <p className="text-lg font-medium capitalize">{breathPhase === "in" ? "Breathe In" : breathPhase === "hold" ? "Hold" : "Breathe Out"}</p>
             </div>
